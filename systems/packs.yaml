@@ -53,10 +53,10 @@ packs:
     path: plugins/meta-discipline-math
     ref: main
     plugin: meta-discipline-math@meta-agentic
-    description: "Advanced-mathematics discipline (12 skills): a rigor spine (mathematical-rigor, dimensional-analysis, hypercomplex-and-geometric-algebra) plus per-branch disciplines — calculus-and-analysis, linear-algebra, probability-and-statistics, number-theory, discrete-mathematics, differential-equations, abstract-algebra, complex-analysis, geometry-and-trigonometry — each emitting a checkable ledger. First-party; the quantitative-rigor wedge from pack-strategy."
+    description: "Advanced-mathematics discipline (19 skills): a rigor spine (mathematical-rigor, dimensional-analysis, hypercomplex-and-geometric-algebra), per-branch disciplines (calculus-and-analysis, linear-algebra, probability-and-statistics, number-theory, discrete-mathematics, differential-equations, abstract-algebra, complex-analysis, geometry-and-trigonometry), an empirical-statistics wing (experimental-design, statistical-inference, multivariate-analysis), scientific-validation, graph-drawing, and uncertainty and numerical accuracy (measurement-uncertainty, which defines the result record the math and physics ledgers share, and numerical-verification) — each emitting a checkable ledger. First-party; the quantitative-rigor wedge from pack-strategy."
     provenance: first-party
     license: MIT
-    provides: [dimensional-analysis, mathematical-rigor]
+    provides: [mathematical-rigor, dimensional-analysis, hypercomplex-and-geometric-algebra, calculus-and-analysis, linear-algebra, probability-and-statistics, number-theory, discrete-mathematics, differential-equations, abstract-algebra, complex-analysis, geometry-and-trigonometry, experimental-design, statistical-inference, multivariate-analysis, scientific-validation, graph-drawing, measurement-uncertainty, numerical-verification]
     status: available
 
   meta-discipline-physics:
@@ -65,11 +65,13 @@ packs:
     path: plugins/meta-discipline-physics
     ref: main
     plugin: meta-discipline-physics@meta-agentic
-    description: "Physics discipline (16 skills): a method spine (symmetry & conservation, limiting cases, order-of-magnitude, model-building, experimental error), branch disciplines (classical mechanics, electromagnetism, waves, quantum, statistical mechanics & thermodynamics, relativity), and a high-energy tier (QFT, particle physics & the Standard Model, relativistic kinematics, accelerator physics, cosmology) — each emitting a checkable ledger. First-party."
+    description: "Physics discipline (17 skills): a method spine (symmetry & conservation, limiting cases, order-of-magnitude, model-building, experimental error, simulation credibility), branch disciplines (classical mechanics, electromagnetism, waves, quantum, statistical mechanics & thermodynamics, relativity), and a high-energy tier (QFT, particle physics & the Standard Model, relativistic kinematics, accelerator physics, cosmology) — each emitting a checkable ledger. First-party."
     provenance: first-party
     license: MIT
-    depends: [meta-discipline-math]   # consumes dimensional-analysis rather than duplicating it;
+    depends: [meta-discipline-math]   # consumes dimensional-analysis, measurement-uncertainty and
+                               # numerical-verification rather than duplicating them;
                                # under the `pure` profile also mathematical-rigor
+    provides: [symmetry-and-conservation-laws, limiting-cases-and-asymptotics, order-of-magnitude-estimation, model-building-and-approximation, experimental-method-and-error-analysis, simulation-credibility, classical-mechanics, electromagnetism, waves-and-oscillations, quantum-mechanics, statistical-mechanics-and-thermodynamics, special-and-general-relativity, quantum-field-theory, particle-physics-and-the-standard-model, relativistic-kinematics-and-collisions, accelerator-physics, cosmology-and-astroparticle-physics]
     status: available
 
   meta-discipline-swe:

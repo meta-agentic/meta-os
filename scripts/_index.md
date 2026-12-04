@@ -22,6 +22,7 @@ invariants about itself in [[CLAUDE|CLAUDE.md]], [[PROVENANCE]], `README.md` and
 | `pack_registry.py` | Reads the `provides:` lists of [[systems/packs.yaml\|the registry]] for `validate_framework.py`: the skills each installable pack ships, so a catalogued pack skill whose pack is not mounted (or is an empty, uninitialised submodule) resolves however the pack is installed; the skills a mounted pack ships, from its own tree; and the catalog's `## Pack-provided` table. Both fail closed: what they cannot read is returned as a finding. |
 | `ci_framework_ref.py` | **CI preparation for an instance.** Called by `.github/workflows/check.yml` before the gate, in both jobs: in a checkout whose `.claude/CLAUDE.md` is tracked it deepens a shallow clone, adds the framework as `upstream` (an existing remote is kept; `--url` or `$META_OS_UPSTREAM_URL` for another framework) and fetches its `main`, then fails unless the merge base resolves, so the gate scopes itself in CI exactly as in a clone. In the framework repository it does nothing, and refuses if that repository tracks `.claude/CLAUDE.md` (the gate, for its part, never narrows its scope there). |
 | `public_repo_gate.py` | **The public-repo instance-data gate**, for the other public repositories a lane writes to. `setup -C <clone>` is a lane-setup step: it probes the repository's visibility (unknown counts as public), and on a public one installs a per-clone `commit-msg` hook and checks that the branch name carries no tracker key; `commit-msg` is that hook; `pre-pr` scans a branch's name, commit messages, file names and added lines, and the pull request's title and body (`--title`, `--body-file`), before the pull request is opened, and fails closed (exit 2) on any git error. The hook never sees `--no-verify` or a commit written by cherry-pick, rebase or am, so `pre-pr` is the backstop, not an extra. It reuses this gate's key shape, allow-list and home-path pattern; the instance's own key pattern, extra path prefixes and exempt repositories come from `publicRepoGate` in its `meta-os.config.json`, where an unknown key or a wrong type is an error. The pipeline's `visibility_probe` setting runs the same probe for each run: a repository not proven private gets a branch slug with the cited keys dropped, the public-repository note and a pull-request title without the item id (`{pr_title_prefix}` in the lane prompt). |
+| `lint_bare_decimals.py` | **A reviewer lint, off by default.** Flags a decimal in a body cell of a Markdown pipe table when its row shows no uncertainty (no `±`, no figure in an uncertainty column, no concise form, no estimate label). Not a gate: it cannot tell a result from a configuration default, so nothing runs it. See *The reviewer lint* below. |
 | `framework-baseline.txt` | Accepted pre-existing debt — the ratchet. A violation listed here warns; anything else is an error. Debt can be paid down, never grown. |
 | `run_tests.py` | **Every test suite.** Finds each directory holding a `test_*.py` outside `fixtures/` (today the gates' own [[tests/_index\|tests/]] and [[pipeline/tests/_index\|pipeline/tests/]]) and runs each in its own interpreter; exits non-zero on any failure or on finding none. The one command CI runs, so a new suite is in the build the moment it is committed. Inside an instance it skips the test files the framework tracks (read as the gate reads them, from the merged framework commit; an instance's own file in a framework folder still runs) and says so: they run in the framework's CI, and the gate checks integrity; with no framework ref it skips nothing. `--list` prints the suites; `-v` names each case. |
 | `validate_pack.py` | The pack conformance gate — the **single home** of the checker. `pack.yaml` against [[systems/pack.schema.json\|pack.schema.json]], the `required_files` checklist, the per-skill shape, `meta-os.config.json`, and the estate-neutral scan (instance identifiers, with the ratified LICENSE-holder exemption). Takes a pack directory, so it works against a checkout of any pack repository. |
@@ -59,3 +60,26 @@ git config core.hooksPath .githooks
 
 The mirror of this gate for a vault's items is that repo's own `scripts/validate_items.py`;
 the two are deliberately shaped alike.
+
+## The reviewer lint
+
+`lint_bare_decimals.py` is not part of either gate and **ships off**: no git hook, no CI job and no settings entry runs it, in the framework or in a fresh instance. It reads the files it is given and nothing else.
+
+```bash
+python3 scripts/lint_bare_decimals.py memory/wiki/some-spike.md   # one note; exit 1 if anything is flagged
+python3 scripts/lint_bare_decimals.py memory/wiki/research/       # every *.md under a folder
+```
+
+A finding is a decimal in a table row that does not say how far it can be trusted ([[systems/memory-layer]], *A number is promoted with its uncertainty*). The fix is one of three: give the uncertainty (`3.20 ± 0.05`, `9.7976(86)`, or a figure in a `u` / `U` / `σ` column), label the number an estimate (`~0.5`, "order of magnitude"), or, for a table that holds no results, put `<!-- bare-decimals: off -->` on the line above it. Code blocks, inline code, versions and integers are not read.
+
+**To opt in**, an instance runs it where it wants it. As a commit check on its own notes, that is one executable file in its hook extension point, for example `.githooks.d/pre-commit/20-bare-decimals`:
+
+```sh
+#!/bin/sh
+# Reviewer lint on the staged notes of the folders named here. Remove this file to switch it off.
+root="$(git rev-parse --show-toplevel)"
+git diff --cached --name-only --diff-filter=ACM -z -- 'memory/wiki/research/*.md' |
+  (cd "$root" && xargs -0 -r python3 scripts/lint_bare_decimals.py)
+```
+
+Name the folders narrowly. Run over a whole tree the lint is noisy by construction (every default, ratio and threshold in a table is a decimal), which is the reason it is a reviewer's tool and not a gate.

@@ -9,6 +9,8 @@ tags: [note]
 > Concise, durable statement of the knowledge this note captures.
 
 ## Details
+> A quantitative result carries its result record (value, unit, uncertainty with its basis and coverage); an order-of-magnitude estimate is labelled as one.
+
 - 
 
 ## Graph relations

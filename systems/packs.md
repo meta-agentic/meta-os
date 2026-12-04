@@ -258,22 +258,23 @@ framework's build rather than passing quietly.
 
 ## Dependencies between packs
 
-Packs reuse each other: the physics pack consumes the math pack's `dimensional-analysis`
-rather than redefining units, π-groups, and uncertainty. That relationship is declared in
+Packs reuse each other: the physics pack consumes the math pack's `dimensional-analysis`,
+`measurement-uncertainty` and `numerical-verification` rather than redefining units,
+π-groups, uncertainty propagation and numerical error. That relationship is declared in
 the depending pack's `pack.yaml` and mirrored in its registry entry (so it can be resolved
 *before* the repo is cloned):
 
 ```yaml
 depends:
   - name: meta-discipline-math
-    for: [dimensional-analysis]
-    reason: "units homogeneity, Buckingham π, uncertainty propagation — not duplicated here"
+    for: [dimensional-analysis, measurement-uncertainty, numerical-verification]
+    reason: "units homogeneity, Buckingham π, uncertainty propagation and the result record, numerical uncertainty — not duplicated here"
 ```
 
 The dependency's own manifest declares the other side of the contract:
 
 ```yaml
-provides: [dimensional-analysis, mathematical-rigor]   # the public surface
+provides: [dimensional-analysis, mathematical-rigor, measurement-uncertainty, numerical-verification]   # the public surface (here, the part depended on)
 ```
 
 **Resolution semantics** — deliberately thinner than Maven/Gradle:

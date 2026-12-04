@@ -66,6 +66,8 @@ An LLM-wiki is only as trustworthy as its promotion discipline. To promote a `ra
 3. Link it into the graph with `[[wikilinks]]` (to projects, skills, other wiki notes).
 4. Move it to the right `wiki/` topic folder; update that folder's `_index.md`.
 
+**A number is promoted with its uncertainty.** A spike or research note that reports a quantitative result gives it as a result record: value, unit, standard uncertainty with its basis, coverage factor, method (the math pack's `measurement-uncertainty` defines the full row, and its `numerical-verification` the evidence for a computed number). An order-of-magnitude estimate is labelled as one. A bare decimal in `wiki/` reads as exact to whoever cites it next; `scripts/lint_bare_decimals.py` flags them in tables and runs only when asked ([[scripts/_index|scripts/]], *The reviewer lint*).
+
 Run [[skills/graphify/SKILL|graphify]] over `wiki/` periodically to surface orphans and gaps — orphans are
 usually un-promoted knowledge or missing links.
 

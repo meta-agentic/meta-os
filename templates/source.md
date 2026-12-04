@@ -14,6 +14,7 @@ tags: [source, research]
 ## Core takeaways
 - What does this change for us?
 - Performance / cost / constraints.
+- Quantitative results as result records (value, unit, uncertainty with its basis and coverage); an order-of-magnitude estimate labelled as one.
 
 ## Graph relations
 - **INFORMS** → [[systems/_index]]

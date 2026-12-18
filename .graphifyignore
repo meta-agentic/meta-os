@@ -5,8 +5,6 @@
 
 # Agent tooling state — session/swarm bookkeeping, not source we own.
 .claude/
-.claude-flow/
-.swarm/
 .agentic-qe/
 
 # Vendored duplicate: an extraction/ folder that copies another repository,

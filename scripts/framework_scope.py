@@ -112,7 +112,7 @@ def framework_scope() -> tuple[str, frozenset[str], frozenset[str]] | None:
 def tracked_files() -> list[Path]:
     """Files git tracks — the scan is about what this repo PUBLISHES.
 
-    Untracked and gitignored tool state (`.claude-flow/` session logs, IDE
+    Untracked and gitignored tool state (session logs, IDE
     workspace files) is full of id-shaped strings and is never published, so
     asking git is both the correct scope and the cheap one. Outside a work tree
     the walk falls back to the tree minus every dot-directory, which is the same

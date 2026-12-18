@@ -130,9 +130,4 @@ packs:
 # engineering pack's scope rather than being registry entries.
 # Directories/utilities that are NOT packs (see "Not packs" in systems/packs.md):
 #   awesome-claude-skills, awesome-agent-skills, anthropics/claude-cookbooks,
-#   modelcontextprotocol/servers, ccusage,
-#   ruvnet/claude-flow — verified 2026-08-29 and de-listed: 359 SKILL.md files at 282
-#     unique names (swarm-orchestration appears 4x), and its .claude-plugin/plugin.json
-#     declares mcpServers with no skills[] paths — so pack_skill_dirs finds nothing and
-#     the mount resolves to ZERO skills. It is a CLI ecosystem with its own installer,
-#     not a mountable collection. Install upstream, opt-in, outside the framework.
+#   modelcontextprotocol/servers, ccusage

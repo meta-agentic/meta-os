@@ -43,7 +43,7 @@ checkable.
 ## The opportunity — evidence-disciplined work
 
 Every excellent pack in the ecosystem today grew out of **coding**: the well-known
-third-party collections, the swarm-orchestration sets, even the official skill repos.
+third-party collections, the orchestration sets, even the official skill repos.
 That world is ~99% software engineering plus generic productivity. So the white space is
 not "some other niche" — it is *systematic*:
 

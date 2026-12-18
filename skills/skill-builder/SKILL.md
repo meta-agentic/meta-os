@@ -64,11 +64,11 @@ BOUNDARY    dataviz owns palette and chart chrome; this owns choosing the form  
 REGISTERED  skills/_index row ✓   PROVENANCE row ✓   origin: original, MIT
 VERDICT     ok
 
-SKILL       hooks-automation
+SKILL       vendor-cli-hooks
 TRIGGER     "hooks", "automate coordination" → fires: yes
 DISCLOSURE  SKILL.md 1201 lines · references/ none
 BOUNDARY    not stated — overlaps the pack hook-staging model in systems/packs
-REGISTERED  skills/_index row ✓   PROVENANCE row ✓   origin: third-party (claude-flow), MIT
+REGISTERED  skills/_index row ✓   PROVENANCE row ✓   origin: third-party, MIT
 VERDICT     REJECT — 1201 lines of upstream CLI reference in a generic framework: it is a
             third-party tool's documentation, so it mounts as a pack or not at all
 ```

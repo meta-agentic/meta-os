@@ -270,7 +270,6 @@ federated project docs for navigation.
 ## License & provenance
 
 MIT ([LICENSE](LICENSE)). The skill library includes MIT-licensed content from
-[claude-flow / Ruflo](https://github.com/ruvnet/claude-flow) (rUv) and
 [Graphify Labs](https://github.com/safishamsi/graphify) — full per-skill origin table in
 [PROVENANCE.md](PROVENANCE.md).
 

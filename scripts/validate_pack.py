@@ -105,7 +105,7 @@ CONFIG_NAME = "meta-os.config.json"
 SKILL_NAME = "SKILL.md"
 
 # Directories never walked when discovering packs in-repo: VCS/editor/tool state.
-SKIP_DIRS = {".git", ".idea", ".obsidian", ".claude", ".claude-flow",
+SKIP_DIRS = {".git", ".idea", ".obsidian", ".claude",
              "node_modules", "__pycache__"}
 
 # Keywords introduced after draft-07. If `pack.schema.json` grows one of these,

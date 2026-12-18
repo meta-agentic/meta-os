@@ -90,8 +90,8 @@ no daemon, and no database. That is not an implementation detail of this OS; it 
 point of it. Knowledge that outlives the tooling has to be stored in a form that outlives
 the tooling.
 
-Everything else that holds memory — ReasoningBank / AgentDB, the `.swarm/` stores, HNSW and
-vector indexes, the graphify output — is a **derived index over those files**. Indexes exist
+Everything else that holds memory — agent memory databases, vector
+indexes, the graphify output — is a **derived index over those files**. Indexes exist
 to make recall *fast*: semantic search, nearest-neighbour lookup, graph traversal. That is
 their whole job.
 
@@ -105,10 +105,8 @@ Three rules follow, and they are load-bearing:
 3. **A stale or missing index is a performance regression, never data loss.** Recall gets
    slower and dumber; nothing becomes unknowable. Diagnose it as you would a cold cache.
 
-This is a deliberate inversion of how the vendored `agentdb-*` and `reasoningbank-*` skills
-describe things — they come from claude-flow (see [[PROVENANCE]]) and treat AgentDB as the
-store of record. Inside meta-os it is not. Read those skills for their techniques, not for
-their memory model.
+Many agent memory tools treat their own database as the store of record. Inside meta-os it is
+not: use such a tool for recall, not as the memory model.
 
 The older distinction still holds beneath this one: runtime agent memory is *operational* —
 it learns trajectories and patterns — while this vault is *editorial*, human-curated

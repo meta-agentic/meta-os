@@ -199,7 +199,7 @@ def index_entries() -> set[str]:
         `## Pack-provided …` heading (a pack skill has no folder here to link to; read,
         and its malformed rows reported, by scripts/pack_registry.py);
       * library table — a family row. A family cell ending in `-` (after the
-        bold markers are stripped, e.g. `**agentdb-***`) is a PREFIX expanded
+        bold markers are stripped, e.g. `**family-***`) is a PREFIX expanded
         over the `·`-separated members in the second cell; anything else (e.g.
         `**misc**`) lists the members verbatim.
     """

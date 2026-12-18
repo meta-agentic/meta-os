@@ -19,8 +19,6 @@ whole library — never create a second real copy; discovery is via symlinks.
 | [[skills/skill-builder/SKILL\|skill-builder]] | Meta | Author one skill: the trigger contract, progressive disclosure, and the registration a skill is not finished without |
 | [[skills/pack-builder/SKILL\|pack-builder]] | Meta | Author a new pack: apply the is-it-a-pack test, structure (pack.yaml/profiles), parameterise, provenance/registry, verify by mounting — see [[systems/pack-strategy]] |
 | [[skills/bootstrap-instance/SKILL\|bootstrap-instance]] | Meta | One-time onboarding for a fresh instance repo: backlog, memory layout, first project, GitHub integration |
-| `hooks-automation` | Automation | **→ removed, third-party.** It documented claude-flow's own hook CLI; install that upstream (`npx @claude-flow/cli@latest init`) if you want it. The framework's hook *policy* — staged per pack, never auto-wired — is in [[systems/packs]] |
-| `swarm-orchestration` | Orchestration | **→ removed, third-party.** Coordination inside a session belongs to the host engine ([[systems/engine]]); the OS's own parallel model is [[systems/swarm-harness]], driven by the [agile pack](https://github.com/meta-agentic/meta-disciplines/tree/main/plugins/meta-discipline-agile)'s `agile-swarm` |
 | [[skills/multi-engine/SKILL\|multi-engine]] | Meta | Cross-provider headless fan-out via meta-cli (`claude`/`gemini`/`grok`/…); collect → `memory/raw/` — see [[systems/engine]] |
 | [[skills/infoviz/SKILL\|infoviz]] | Data | Choose the RIGHT visual form before drawing it — chart/encoding selection from data + task, and method choice for complex data (network, hierarchy, flow, temporal, geospatial); hands off to styling |
 
@@ -41,13 +39,8 @@ the graph, the engine surface. Two categories live elsewhere on purpose:
 - **Domain and process skill sets are packs.** An agile method, a discipline, a third-party
   collection: mounted per instance from [[systems/packs.yaml|the registry]], pinned and
   updatable, never vendored here. See [[systems/packs]].
-- **Third-party tooling is installed by its own installer.** The 30-skill claude-flow / Ruflo
-  library this repo once vendored (`agentdb-*`, `v3-*`, `flow-nexus-*`, `github-*`, sparc,
-  swarm and reasoningbank sets) was removed in 2026-08, and `hooks-automation`,
-  `swarm-orchestration` and `ruflo-setup` followed. That upstream is a CLI ecosystem rather
-  than a mountable collection — the evidence is recorded under "Not packs" in
-  [[systems/packs]] — so the supported path is its own installer, opt-in, outside this repo.
-  Full history in [[PROVENANCE]].
+- **Third-party tooling is installed by its own installer**, opt-in, outside this repo. A CLI
+  ecosystem is not a mountable collection; see "Not packs" in [[systems/packs]].
 
 ## Skill learnings — the improvement loop
 

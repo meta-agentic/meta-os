@@ -9,7 +9,7 @@ The OS needs a process that can take a prompt and produce work. That process is 
 
 This note is the contract. The process multiplexer that implements it is the sibling
 tool **[meta-cli](https://github.com/meta-agentic/meta-cli)** (`meta`). In-session multi-agent
-coordination (swarms, memory, hooks) stays with Ruflo / the host engine — `meta` only
+coordination (swarms, memory, hooks) stays with the host engine — `meta` only
 decides *which CLI process* runs.
 
 ## Principles
@@ -33,9 +33,9 @@ decides *which CLI process* runs.
 - **Fan-out is opt-in.** Default is one engine, one run. Fan-out is for diversity
   (review/debate), parallel research, or same-provider N workers on independent slices —
   not every task × N models.
-- **Ruflo owns coordination inside a session.** `meta fan` does not replace swarm
-  topology, SendMessage, or AgentDB. Use both when needed: `meta` to spawn providers,
-  Ruflo skills to coordinate *within* Claude (or another host).
+- **The host engine owns coordination inside a session.** `meta fan` does not replace its
+  subagents or SendMessage. Use both when needed: `meta` to spawn providers, the host's own
+  tools to coordinate *within* Claude (or another host).
 
 ## Default vs. multi-engine
 
@@ -45,7 +45,7 @@ decides *which CLI process* runs.
 | **Single alternate** | `meta run -p gemini\|grok\|…` | Provider-specific strength, cost, or availability |
 | **Cross-provider fan-out** | `meta fan -p claude,gemini,grok` | Independent opinions / research diversity |
 | **Same-provider workers** | `meta fan -p claude --workers N` | Parallel independent slices (prefer worktrees for code) |
-| **In-session swarm** | Ruflo / swarm skills | Coordinated multi-agent with shared memory |
+| **In-session swarm** | Host engine subagents / swarm skills | Coordinated multi-agent work |
 
 Orthogonal to the mode is the **lane** (`--engine auto\|cli\|acp`): *how* each process is
 run — a one-shot CLI subprocess or a warm ACP session. See *Execution lanes* below.
@@ -200,7 +200,7 @@ result lands in the vault. See [[systems/interface-layer]].
 | Concern | Belongs in |
 |---------|------------|
 | Shell aliases `mrun` / `mfan` | zsh-suite (thin wrappers only) |
-| Swarm topology, memory_search, hooks | Ruflo / host engine |
+| Swarm topology, agent memory, hooks | host engine |
 | Domain process (Scrum, pack skills) | packs + skills |
 | Dashboard UI | meta-os-dashboard |
 | Budget **enforcement** / hard-stops / auto-pause | interface layer / automations (engine only *probes* quota) |

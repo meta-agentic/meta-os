@@ -34,8 +34,8 @@ Lead ←→ architect ←→ coder ←→ tester ←→ reviewer
 | reviewer / code-reviewer | built-in | quality + security gate |
 | swarm lead (per lane) | [[skills/agile-swarm/SKILL|agile-swarm]] | parallel sprint lanes, worktree-isolated |
 
-The full catalog of installed agent types is large (consensus, github, sparc, flow-nexus
-families). Register a role here only when it's part of our standing operating model.
+Plugins can install many more agent types. Register a role here only when it's part of our
+standing operating model.
 
 ## Adding an agent role
 

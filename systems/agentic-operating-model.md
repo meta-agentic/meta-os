@@ -63,7 +63,7 @@ rename — but don't pay for a cheap one on a security review either.
 Claude Code is the **default engine**. For cross-provider diversity or alternate CLIs
 (Gemini, Grok, …), use [[systems/engine]] + [[skills/multi-engine/SKILL|multi-engine]]
 (`meta run` / `meta fan`) — not a second swarm stack. Fan-out is opt-in; in-session
-coordination stays SendMessage / Ruflo.
+coordination stays with the host engine (subagents, SendMessage).
 
 ## Quality gate
 

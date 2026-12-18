@@ -18,14 +18,6 @@
 *.key
 *.pem
 
-# claude-flow runtime state — operational, not knowledge
-.claude-flow/
-.swarm/
-# Agent memory indexes (AgentDB, HNSW): per-machine, rebuilt on demand, never source.
-agentdb.rvf*
-hnsw.index
-hnsw.metadata.json
-
 # Claude Code project surface — INSTANCE-owned in the one-repository layout
 # (systems/distribution.md; the old wholesale ignore was narrowed on purpose). The
 # framework tracks nothing under .claude/ and its gate refuses to. An instance commits
@@ -48,11 +40,7 @@ instance.config.json
 # rules go in .gitignore.instance, which sync copies into $GIT_DIR/info/exclude too
 # (systems/distribution.md, "Extension points").
 
-# Agent memory store (local, per-machine). Binary SQLite plus its WAL
-# sidecars cannot be shared between clones, and concurrent sessions conflict
-# on every write.
-ruvector.db
-**/ruvector.db
+# SQLite sidecars: per-machine, rewritten on every access.
 *.db-wal
 *.db-shm
 

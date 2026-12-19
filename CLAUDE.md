@@ -85,7 +85,7 @@ framework checkout and in an instance, because they are the same tree.
   paths, business context, promoted knowledge all belong at instance paths, in the
   instance's private clone. **This applies to git metadata too, not just file content:**
   commit messages, PR titles/bodies, and issue references in the framework must never
-  carry tracker IDs (e.g. Jira keys) or other instance identifiers — describe the change
+  carry tracker IDs or other instance identifiers — describe the change
   in plain language instead. This repo is public; commit history is permanent. Reference
   tracker IDs only in the private instance's own notes, never here.
 - **The template is instantiated, never re-applied.** `instance-template/root/` is

@@ -51,11 +51,12 @@ Simple mechanical transforms → do them directly (Edit), no model at all.
 
 | Work | Model |
 |------|-------|
-| The default for delegated work, reviews included | Sonnet |
-| Security-related code or review, concurrency risk, architecture and decision records, maths-heavy work, story refinement | Opus |
-| Graphics, deep research | Fable |
+| Administrative work: backlog, status, reports, routing, trivial text | Sonnet |
+| A story, whether a lane or the lead itself works on it; story refinement | Opus |
+| Research, design, graphics, a deep and wide architecture story or spike, or several stories tackled at once | Fable |
+| Review | Sonnet, or Opus where the change carries a security or concurrency risk |
 
-Never route below Sonnet, and always pass the model explicitly when spawning an agent. Don't burn a large model on a rename — but don't pay for a cheap one on a security review either. An instance may override this table in its own contract.
+The lead picks the model by the work in hand and always passes it explicitly when spawning an agent. Never route below Sonnet. An instance may override this table in its own contract.
 
 ## Engine routing (which CLI)
 

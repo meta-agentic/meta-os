@@ -15,7 +15,7 @@ The backlog has one authority per space, and the instance declares which: the ag
 |---|---|---|
 | `tracker: local` with `backlog-layout: per-item` | the per-item files in the mirror repository | No external tracker, nothing to reconcile with. `config.tooling` is the only writer |
 | `tracker: local` with a monolith | the mirror's `backlog.json` | The same, in one file |
-| `tracker: jira` | the external tracker | The mirror is a copy, reconciled against it; on a conflict the tracker wins |
+| an external `tracker` | that tracker | The mirror is a copy, reconciled against it; on a conflict the tracker wins |
 
 Whatever the order, **the higher source wins** on a conflict. A code PR never edits a backlog file by hand: the only backlog write is through `config.tooling`.
 

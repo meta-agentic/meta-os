@@ -51,12 +51,11 @@ Simple mechanical transforms → do them directly (Edit), no model at all.
 
 | Work | Model |
 |------|-------|
-| Deep research, complex planning | Fable |
-| Everything else — the default | Opus |
-| Trivial text composition; routing/classification | Sonnet |
+| The default for delegated work, reviews included | Sonnet |
+| Security-related code or review, concurrency risk, architecture and decision records, maths-heavy work, story refinement | Opus |
+| Graphics, deep research | Fable |
 
-Opus is the floor for real work; never route below Sonnet. Don't burn a large model on a
-rename — but don't pay for a cheap one on a security review either.
+Never route below Sonnet, and always pass the model explicitly when spawning an agent. Don't burn a large model on a rename — but don't pay for a cheap one on a security review either. An instance may override this table in its own contract.
 
 ## Engine routing (which CLI)
 
